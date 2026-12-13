@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Batak - Arkadaşlarınla Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Giriş -->
+<section id="home" class="screen">
+  <div class="panel center">
+    <h1>♠ Batak ♥</h1>
+    <p class="muted">İhaleli batak. Oda kur, linki arkadaşlarına gönder, oynayın.</p>
+    <label>Adın<input id="nameInput" maxlength="16" placeholder="Örn. Orhan"></label>
+    <button id="createBtn" class="primary big">Yeni oda kur</button>
+    <div class="or">ya da</div>
+    <div class="row">
+      <input id="codeInput" maxlength="5" placeholder="Oda kodu" style="text-transform:uppercase">
+      <button id="joinBtn">Katıl</button>
+    </div>
+    <details class="rules">
+      <summary>Kurallar</summary>
+      <ul>
+        <li>4 kişi, 52 kart, herkese 13 kart dağıtılır.</li>
+        <li><b>İhale:</b> En az 5 ile başlar. Pas geçen tekrar giremez. Herkes pas geçerse son kişi ihaleyi almak zorundadır.</li>
+        <li>İhaleyi alan <b>kozu</b> seçer ve ilk kartı atar.</li>
+        <li>Yerdeki renge uymak zorunludur, mümkünse <b>yükseltmek</b> zorunludur.</li>
+        <li>O renk yoksa <b>koz atmak</b> zorunludur (masada koz varsa mümkünse geçmek gerekir).</li>
+        <li>Koz kırılmadan (biri koz atmadan) kozla başlanamaz.</li>
+        <li><b>Puan:</b> İhaleyi alan tutturursa aldığı el kadar artı, tutturamazsa ihale kadar eksi yazar. Diğerleri aldıkları el kadar artı yazar, hiç el alamayan <b>batar</b> ve ihale kadar eksi yazar.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- Lobi -->
+<section id="lobby" class="screen hidden">
+  <div class="panel center">
+    <h2>Oda <span id="lobbyCode" class="code"></span></h2>
+    <p class="muted">Bu linki arkadaşlarına gönder:</p>
+    <div class="row">
+      <input id="shareLink" readonly>
+      <button id="copyBtn">Kopyala</button>
+    </div>
+    <div id="seatList" class="seats"></div>
+    <div id="hostControls">
+      <label>Kaç el oynansın?
+        <select id="roundsSel">
+          <option value="1">1</option><option value="3">3</option><option value="5">5</option>
+          <option value="10">10</option><option value="15">15</option><option value="20">20</option>
+        </select>
+      </label>
+      <button id="fillBotsBtn">Boş yerlere bot ekle</button>
+      <button id="startBtn" class="primary big">Oyunu başlat</button>
+    </div>
+    <p id="waitHost" class="muted">Ev sahibinin oyunu başlatması bekleniyor…</p>
+    <button id="leaveBtn" class="link">Odadan çık</button>
+  </div>
+</section>
+
+<!-- Oyun -->
+<section id="table" class="screen hidden">
+  <header class="topbar">
+    <div><b>Oda</b> <span id="tCode" class="code"></span></div>
+    <div id="roundInfo"></div>
+    <div id="trumpInfo"></div>
+    <button id="scoreBtn" class="small">Puanlar</button>
+    <button id="chatBtn" class="small">Sohbet <span id="chatDot" class="dot hidden"></span></button>
+  </header>
+  <div class="felt">
+    <div class="player pos-top" id="p-top"></div>
+    <div class="player pos-left" id="p-left"></div>
+    <div class="player pos-right" id="p-right"></div>
+    <div class="trick" id="trick"></div>
+    <div class="status" id="status"></div>
+    <div id="actionPanel" class="action hidden"></div>
+    <div class="player pos-bottom" id="p-bottom"></div>
+  </div>
+  <div class="hand" id="hand"></div>
+</section>
+
+<!-- Puan tablosu -->
+<div id="scoreModal" class="modal hidden">
+  <div class="panel">
+    <h2 id="scoreTitle">Puanlar</h2>
+    <div id="scoreTable"></div>
+    <div id="scoreActions" class="row"></div>
+  </div>
+</div>
+
+<!-- Sohbet -->
+<div id="chatBox" class="chat hidden">
+  <div class="chat-head">Sohbet <button id="chatClose" class="small">✕</button></div>
+  <div id="chatLog" class="chat-log"></div>
+  <form id="chatForm" class="row"><input id="chatInput" maxlength="200" placeholder="Mesaj yaz…" autocomplete="off"><button>Gönder</button></form>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
